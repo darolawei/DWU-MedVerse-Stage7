@@ -63,7 +63,7 @@ The lesson works with keyboard and mouse. If hosted inference is unavailable, th
 
 ### GitHub Pages portal entry
 
-Run `npm ci` and `npm run build:pages`. Publish the contents of `dist/` at the root of the `gh-pages` branch with a `.nojekyll` file. GitHub Pages shows the portal entry and links to the school server when configured.
+Run `npm ci` and `npm run build:pages`. Publish the contents of `dist/` at the root of the `gh-pages` branch with a `.nojekyll` file. GitHub Pages offers staff and student demo sign-in using fictional records. Demo changes stay in the browser. The entry also links to the school server when configured.
 
 ### FastAPI
 

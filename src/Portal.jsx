@@ -1,7 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {isPages} from './deployment.js';
+import {demoAccounts, demoPortal} from './demoPortal.js';
 
 async function api(path, method = 'GET', data, signal) {
+  if (isPages) {
+    signal?.throwIfAborted();
+    return demoPortal(path, method, data);
+  }
   const response = await fetch('/api/portal' + path, {
     method, signal, headers: {'Content-Type': 'application/json', 'X-MedVerse-Portal': '1'},
     body: data === undefined ? undefined : JSON.stringify(data),
@@ -124,7 +129,7 @@ function LessonForm({lesson, onSave}) {
   </Form>;
 }
 
-function StaffCourse({course, accounts, changed}) {
+function StaffCourse({course, accounts, changed, demo}) {
   const [tab, setTab] = useState('Content');
   const base = '/courses/' + course.id;
   function save(path, method = 'POST') {
@@ -183,7 +188,7 @@ function StaffCourse({course, accounts, changed}) {
           <option value="" disabled>Select a student</option>
           {students.map(student => <option key={student.id} value={student.id}>{student.name} ({student.username})</option>)}
         </select></label>
-      </Form> : <p>Create student accounts from Accounts.</p>}
+      </Form> : <p>{demo ? 'All sample students are enrolled.' : 'Create student accounts from Accounts.'}</p>}
     </section>}
     {tab === 'Marking' && <section className="portal-card">
       <h2>Student submissions</h2>
@@ -271,7 +276,7 @@ function Dashboard({user, openLesson}) {
   return <div className="portal-layout">
     <aside className="portal-sidebar">
       <button aria-pressed={choice === 'courses'} onClick={() => setChoice('courses')}>{isStaff ? 'Courses' : 'My courses'}</button>
-      {isStaff && <button aria-pressed={choice === 'accounts'} onClick={() => setChoice('accounts')}>Accounts</button>}
+      {isStaff && !user.demo && <button aria-pressed={choice === 'accounts'} onClick={() => setChoice('accounts')}>Accounts</button>}
       {data?.courses.map(item => <button key={item.id} aria-pressed={choice === item.id} onClick={() => setChoice(item.id)}>
         {item.title}{isStaff && !item.published && <small>Draft</small>}
       </button>)}
@@ -296,7 +301,7 @@ function Dashboard({user, openLesson}) {
       {data && choice === 'accounts' && <AccountList accounts={data.accounts} user={user} changed={changed}/>}
       {data && courseId !== null && (course?.id === courseId ? <>
         <section className="portal-card"><h2>{course.title}</h2><p className="portal-prose">{course.description}</p></section>
-        {isStaff ? <StaffCourse key={courseId} course={course} accounts={data.accounts} changed={changed}/>
+        {isStaff ? <StaffCourse key={courseId} course={course} accounts={data.accounts} changed={changed} demo={user.demo}/>
           : <StudentCourse key={courseId} course={course} openLesson={openLesson} changed={changed}/>}
       </> : !error && <p role="status">Loading course…</p>)}
     </div>
@@ -326,10 +331,9 @@ function SignInLayout({children}) {
 
 export default function RequireSignIn({children}) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(!isPages);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   useEffect(() => {
-    if (isPages) return;
     const controller = new AbortController();
     function expire() {
       setUser(null);
@@ -351,12 +355,22 @@ export default function RequireSignIn({children}) {
     catch (error) { setError(error.message); }
   }
 
-  if (isPages) {
+  if (isPages && !loading && !user) {
     const url = publicPortalUrl();
     return <SignInLayout>
       <h2>Staff and student sign in</h2>
-      {url ? <a className="portal-primary" href={url}>Continue to sign in</a> : <p role="status">
-        Sign-in is awaiting a hosted school portal. Use the MedVerse link provided by your school if you have one.</p>}
+      <p>Choose a demo account. Changes stay in this browser, and the classroom uses fictional data.</p>
+      {error && <p role="alert">{error}</p>}
+      <div className="demo-access">
+        {demoAccounts.map(account => <button key={account.role} className="demo-option" onClick={async () => {
+          try { setUser(await api('/login', 'POST', {role: account.role})); setError(''); }
+          catch (error) { setError(error.message); }
+        }}>
+          <strong>{account.role === 'staff' ? 'Sign in as demo staff' : 'Sign in as demo student'}</strong>
+          <span>{account.role === 'staff' ? 'Prepare courses and mark sample assignments' : 'Open lessons and submit practice work'}</span>
+        </button>)}
+      </div>
+      {url && <p><a href={url}>Go to school sign in</a></p>}
     </SignInLayout>;
   }
 
@@ -391,8 +405,8 @@ export function PortalDashboard({user, setUser, openLesson}) {
       <div><h1>{user.role === 'staff' ? 'Staff portal' : 'Student portal'}</h1><p>{user.name}</p></div>
     </div>
     <Dashboard user={user} openLesson={openLesson}/>
-    <details className="portal-card"><summary>Change password</summary>
+    {!user.demo && <details className="portal-card"><summary>Change password</summary>
       <PasswordForm onChange={async data => setUser(await api('/password', 'POST', data))}/>
-    </details>
+    </details>}
   </div>;
 }

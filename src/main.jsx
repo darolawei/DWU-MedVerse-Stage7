@@ -320,6 +320,7 @@ function Workspace({user, setUser, signOut}) {
         aria-current={page === lab ? 'page' : undefined} onClick={() => setPage(lab)}>{lab}</button>)}
       <button onClick={signOut}>Sign out</button>
     </nav>
+    {user.demo && <p className="demo-session" role="status">Demo · {user.role === 'staff' ? 'Staff' : 'Student'} · Fictional data saved in this browser</p>}
     {guided && <LessonGuide progress={progress} saving={saving} onGo={goToStep}
       onCompleteBreathing={() => markStation('breathing')}/>}
     <Suspense fallback={<p role="status">Loading lab...</p>}>

@@ -262,3 +262,7 @@ a{color:#9bc9f4}
   .portal-layout { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .portal-sidebar { display: flex; flex-wrap: wrap; }
 }
+.demo-access { display: grid; gap: 0.65rem; margin-block: 1.1rem; }
+.demo-option { display: grid; gap: 0.3rem; padding: 0.8rem; text-align: left; border-color: #547d72; }
+.demo-option span { color: #c7d5da; font-size: 0.85rem; }
+.demo-session { margin: 0; padding: 0.45rem 0.8rem; background: #18382f; color: #c4edda; font-size: 0.83rem; }
