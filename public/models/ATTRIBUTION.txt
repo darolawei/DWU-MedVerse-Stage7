@@ -1,0 +1,43 @@
+DWU MedVerse AI — bundled reference model
+
+This 3D asset is distributed under Creative Commons Attribution-ShareAlike 4.0
+International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+This license notice applies to the model asset.
+
+Source and attribution
+- Z-Anatomy — The libre 3D atlas of anatomy — CC BY-SA 4.0.
+  https://github.com/Z-Anatomy/Models-of-human-anatomy
+- BodyParts3D — The Database Center for Life Science — CC BY-SA 2.1 Japan
+  (upstream attribution). https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+- Kousaku Okubo, Gauthier Kervyn, Marcin Zielinski, and Lluis Vinent.
+- Optimized anatomy assets by the Astronaut Health Intelligence Platform,
+  at commit 53b679287cc618724a175063cb7e8ed0c9587f4d. Full upstream credits
+  and source details:
+  https://github.com/lucaspalharesbarbosa/astronaut-health-intelligence-platform/blob/53b679287cc618724a175063cb7e8ed0c9587f4d/frontend/web/public/anatomy/LICENSE.md
+
+DWU adaptation: combined the nine system GLBs into one scene and attached
+the upstream structure names and anatomy-system metadata for filters.
+The original organ, muscle and skin geometry is retained in its shared frame.
+Classifications include eyes under Nervous, and spleen and thymus under Lymphatic.
+
+Coverage: 250 named structures in ten display systems. The source is a neutral
+educational reference adapted from an adult male atlas. It omits reproductive
+anatomy and some fine structures. The two kidney shapes are procedural
+illustrations from the upstream asset. The scene is an anatomy atlas and does
+not represent an individual patient's scan.
+
+Lab and clinical scene assets
+The lab-organs and clinical-figure GLBs are subsets of the same Z-Anatomy/AHI reference and remain CC BY-SA 4.0. The prototype adds simulation clothing colors and movement to the clinical figure. The resulting avatars depict fictional training characters.
+
+The compact kidney and full-term placenta GLBs use Human Reference Atlas / HuBMAP geometry under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Human Reference Atlas 3D Reference Object Library, HuBMAP Consortium (https://humanatlas.io/3d-reference-library).
+Source models: https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.3/models ? VH_M_Kidney_L.glb and VH_F_Placenta.glb. The copies here are meshopt-compressed and are centered and scaled for display at runtime.
+Dataset pages: https://3d.nih.gov/entries/3DPX-021001 and https://3d.nih.gov/entries/3DPX-020985.
+
+The heart-parts, liver-parts, pancreas-parts, spleen-parts and thymus-parts GLBs
+also use Human Reference Atlas / HuBMAP geometry under CC BY 4.0.
+Source: https://github.com/hubmapconsortium/ccf-releases/tree/main/v1.3/models
+Files: VH_M_Heart.glb, VH_M_Liver.glb, VH_M_Pancreas.glb, VH_M_Spleen.glb
+and VH_M_Thymus.glb. Heart modeling credit: Kristen Browne.
+Catalog and contributor details: https://humanatlas.io/3d-reference-library
+DWU changes: meshopt compression and runtime scale, part separation, labels
+and illustrative heart circulation.

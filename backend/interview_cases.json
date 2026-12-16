@@ -1,0 +1,25 @@
+{
+  "fever": {
+    "opening": "I've had a fever and chills. The shivering is what made me come in.",
+    "timeline": "The fever and chills started three days ago.",
+    "fever": "I keep feeling feverish, then I get chills and start shivering.",
+    "exposure": "I remember getting mosquito bites before I started feeling ill.",
+    "worsening": "The fever and shivering keep coming back."
+  },
+  "resp": {
+    "opening": "I've been coughing and feeling feverish, and it's getting harder to breathe.",
+    "timeline": "I noticed the cough and fever first. The breathlessness has been getting worse since then.",
+    "cough": "I have a cough, and I've felt feverish with it.",
+    "fever": "I have felt hot and feverish along with the cough.",
+    "breathing": "I feel short of breath, and it's been harder to breathe than when this started.",
+    "worsening": "The breathing is what's getting worse."
+  },
+  "maternal": {
+    "opening": "I have a severe headache, and my vision has changed. I'm worried about it.",
+    "timeline": "I can't give you an exact start time. The headache and the changes in my vision are why I came in.",
+    "headache": "It's a severe headache, much stronger than what I'd usually call a mild headache.",
+    "vision": "My vision is blurry. It's hard to see as clearly as I normally do.",
+    "pregnancy": "I'm 34 weeks pregnant.",
+    "worsening": "The headache is still severe, and my vision is still blurry."
+  }
+}

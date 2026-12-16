@@ -1,0 +1,10 @@
+
+backend/.env
+.env*
+!**/.env.example
+.idea/
+backend/.venv/
+backend/vectors.db
+node_modules/
+dist/
+__pycache__/

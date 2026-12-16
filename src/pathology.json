@@ -1,0 +1,164 @@
+[
+  {
+    "organ": "Malaria",
+    "text": "Plasmodium parasites infect red blood cells after a liver stage. Red cell destruction and splenic clearance contribute to anemia.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "caseReport": "https://www.cdc.gov/dpdx/monthlycasestudies/2005/case153.html",
+    "case": "A fictional student case describes fever and anemia after mosquito exposure. Which cellular target explains the anemia?",
+    "options": [
+      "Red blood cells",
+      "Alveoli",
+      "Nephrons"
+    ],
+    "correct": 0,
+    "specimen": {
+      "image": "malaria.jpg",
+      "title": "Malaria parasites in red blood cells",
+      "type": "Blood-smear microscopy",
+      "alt": "Blood smear showing ring-shaped parasites inside red blood cells",
+      "detail": "Look for the ring forms inside the red blood cells.",
+      "credit": "CDC / Dr. Mae Melvin, PHIL 26113",
+      "source": "https://wwwn.cdc.gov/PHIL/Details.aspx?pid=26113",
+      "license": "Public domain",
+      "licenseUrl": "https://www.cdc.gov/other/agencymaterials.html"
+    }
+  },
+  {
+    "organ": "Tuberculosis",
+    "text": "Pulmonary tuberculosis is caused by Mycobacterium tuberculosis. Host immune responses can form granulomas; some lesions develop necrosis or cavitation. Not all infections progress to active disease.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "case": "A fictional pathology slide shows organized immune cells around a necrotic center. What structure is illustrated?",
+    "options": [
+      "Thrombus",
+      "Granuloma",
+      "Placenta"
+    ],
+    "correct": 1,
+    "specimen": {
+      "image": "tuberculosis.jpg",
+      "title": "A caseating granuloma from a lung biopsy",
+      "type": "Tissue microscopy",
+      "alt": "Biopsy tissue with a granuloma and a pale central region of necrosis",
+      "detail": "Look for a pale area of tissue breakdown surrounded by a rim of inflammatory cells.",
+      "credit": "KGH, Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuberculous_caseous_granuloma_(1)_TBLB.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "organ": "HIV",
+    "text": "HIV infects CD4 T cells and other susceptible cells. Untreated infection can impair immune function. Effective antiretroviral therapy can suppress viral replication; progression is not inevitable.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+    "case": "A fictional immunology exercise shows declining helper T cell counts. Which cells are central to this mechanism?",
+    "options": [
+      "Platelets",
+      "Red blood cells",
+      "CD4 T cells"
+    ],
+    "correct": 2,
+    "specimen": {
+      "image": "hiv.jpg",
+      "title": "An HIV particle at the surface of an immune cell",
+      "type": "Colorized electron micrograph",
+      "alt": "Electron micrograph of an HIV particle at the edge of a human immune cell",
+      "detail": "The rounded particle at the cell surface is HIV. The image was digitally colorized by the source.",
+      "credit": "NIAID, CDC PHIL 18142",
+      "source": "https://wwwn.cdc.gov/PHIL/Details.aspx?pid=18142",
+      "license": "Public domain",
+      "licenseUrl": "https://www.cdc.gov/other/agencymaterials.html"
+    }
+  },
+  {
+    "organ": "Diabetes",
+    "text": "Type 2 diabetes involves insulin resistance and insufficient compensatory insulin secretion. Glucose uptake and regulation are impaired. Type 1 diabetes has a different mechanism involving loss of insulin-producing beta cells.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "case": "A fictional cell responds less effectively to insulin. Which mechanism is illustrated?",
+    "options": [
+      "Insulin resistance",
+      "Granuloma formation",
+      "Viral entry"
+    ],
+    "correct": 0,
+    "specimen": {
+      "image": "diabetes.jpg",
+      "title": "Pancreatic islet with amyloid in type 2 diabetes",
+      "type": "Tissue microscopy",
+      "alt": "Pancreatic islet tissue with pink amyloid deposits and brown-stained remaining beta cells",
+      "detail": "The pink material is amyloid. Remaining beta cells are stained brown in this specimen.",
+      "credit": "Anne Clark, University of Oxford / Wellcome Collection",
+      "source": "https://wellcomecollection.org/works/jqqdt43u",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "organ": "Cardiovascular disease",
+    "text": "In atherosclerosis, plaque develops in arterial walls. Plaque can narrow the lumen, and rupture can trigger formation of a clot.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+    "case": "A fictional arterial cross-section shows plaque projecting into the lumen. What is the direct geometric change?",
+    "options": [
+      "Increased alveolar area",
+      "Reduced lumen area",
+      "Increased CD4 count"
+    ],
+    "correct": 1,
+    "specimen": {
+      "image": "atherosclerosis.jpg",
+      "title": "Atherosclerotic plaque in a coronary artery",
+      "type": "Stained artery cross-section",
+      "alt": "Cross-section of a coronary artery with a thickened wall and narrowed lumen",
+      "detail": "Find the small open lumen, then compare it with the thickened inner layer of the vessel wall.",
+      "credit": "Nephron, Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:RCA_atherosclerosis.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "organ": "Pneumonia",
+    "text": "Pneumonia is infection of the lungs. Inflammation and fluid or pus in alveoli can impair gas exchange. Causes and severity vary.",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
+    "case": "The illustrated specimen shows inflammatory cells in alveolar spaces. Which function can be directly impaired when those spaces fill with inflammatory material?",
+    "options": [
+      "Bile production",
+      "Insulin secretion",
+      "Gas exchange"
+    ],
+    "correct": 2,
+    "specimen": {
+      "image": "pneumonia.jpg",
+      "title": "Lung biopsy from a case of lobar pneumonia",
+      "type": "H&E tissue microscopy",
+      "alt": "Stained lung tissue with inflammatory cells in alveolar air spaces",
+      "detail": "Look for clusters of inflammatory cells inside the spaces that normally contain air.",
+      "credit": "Department of Pathology, Calicut Medical College / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Lung_biopsy_showing_lobar_pneumonia_40X.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "organ": "Maternal health",
+    "text": "The placenta enables exchange between maternal and fetal circulations. Injury to placental tissue can reduce the tissue available for exchange.",
+    "url": "https://www.who.int/health-topics/maternal-health",
+    "case": "A fictional physiology exercise examines reduced placental exchange. Which organ mediates maternal-fetal exchange?",
+    "options": [
+      "Placenta",
+      "Maternal kidney",
+      "Fetal lung"
+    ],
+    "correct": 0,
+    "specimen": {
+      "image": "maternal.jpg",
+      "title": "Placental tissue with an infarct",
+      "type": "H&E tissue microscopy",
+      "alt": "Microscopic view of a placental infarct in a tissue section",
+      "detail": "Look for the area of damaged placental villi. Infarction is tissue injury from disrupted blood supply.",
+      "credit": "Nephron, Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Placental_infarct_-_intermed_mag.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  }
+]
