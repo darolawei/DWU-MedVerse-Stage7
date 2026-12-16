@@ -176,7 +176,7 @@ function StaffCourse({course, accounts, changed}) {
         <li key={student.id}>{student.name} ({student.username})</li>)}</ul> : <p>Enroll a student to share this course.</p>}
       {students.length ? <Form button="Enroll student" onSave={data =>
         save(base + '/enrollments')({student_id: Number(data.student_id)})}>
-        <label className="portal-field">Student <select name="student_id" required defaultValue="">
+        <label className="portal-field">Student <select name="student_id" aria-label="Student" required defaultValue="">
           <option value="" disabled>Select a student</option>
           {students.map(student => <option key={student.id} value={student.id}>{student.name} ({student.username})</option>)}
         </select></label>
