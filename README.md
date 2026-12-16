@@ -67,6 +67,12 @@ Run `npm ci` and `npm run build:pages`. Publish the contents of `dist/` at the r
 
 ### FastAPI
 
+Staff and students open the portal at `/?portal` on the FastAPI server. From the backend directory, create the first staff account with `.\.venv\Scripts\python.exe -m portal staffname "Staff Name"` (replace the username and display name). The command prompts for the password. Staff can create accounts, enroll students, publish courses and lessons, post announcements, and mark submitted work. Students change their temporary password at first sign-in, then see their own courses and results.
+
+The portal uses a SQLite database at `backend/portal.sqlite3` by default. On a hosted instance, set `MEDVERSE_PORTAL_DB` to a database file on persistent storage and serve the built app and API from the same HTTPS origin. Set `MEDVERSE_PORTAL_SECURE_COOKIE=1` for the hosted instance. Leave `MEDVERSE_ACCESS_PASSWORD` empty when you want to reach the portal directly through its individual sign-in page. Keep NVIDIA disabled on publicly reachable deployments unless the inference API has appropriate access controls.
+
+GitHub Pages can link to the school portal when its build has `VITE_MEDVERSE_PORTAL_URL` set to the hosted HTTPS page, for example `https://portal.example.edu/?portal`. The school server handles sign-in, accounts, courses, and marks.
+
 Run npm run build from the project root. Then start Uvicorn from backend with the backend virtual environment:
 
     .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000

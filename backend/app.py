@@ -8,6 +8,7 @@ import re
 import secrets
 import time
 from collections import deque
+from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import BoundedSemaphore, Lock
 from typing import Annotated
@@ -18,11 +19,21 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from portal import initialize_portal, router as portal_router
 
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
-app = FastAPI(title="MedVerse tutor")
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    initialize_portal()
+    yield
+
+
+app = FastAPI(title="MedVerse", lifespan=lifespan)
+app.include_router(portal_router)
 logger = logging.getLogger(__name__)
 
 access_password = os.getenv("MEDVERSE_ACCESS_PASSWORD")

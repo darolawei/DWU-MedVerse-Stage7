@@ -5,6 +5,7 @@ backend/.env
 .idea/
 backend/.venv/
 backend/vectors.db
+backend/portal.sqlite3*
 node_modules/
 dist/
 __pycache__/
