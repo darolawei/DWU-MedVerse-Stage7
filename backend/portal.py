@@ -16,6 +16,8 @@ from pydantic import BaseModel, Field, StringConstraints
 ROOT = Path(__file__).resolve().parent
 SESSION_SECONDS = 8 * 60 * 60
 COOKIE = "medverse_portal"
+COOKIE_PATH = "/api"
+OLD_COOKIE_PATH = "/api/portal"
 HASH_SLOTS = BoundedSemaphore(2)
 
 Username = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, pattern=r"^[a-zA-Z0-9._-]{3,48}$")]
@@ -78,7 +80,7 @@ def session_key(request):
 
 def current_user(request: Request, db: DB):
     row = db.execute(
-        """SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
+        """SELECT u.*, s.expires AS session_expires FROM sessions s JOIN users u ON u.id = s.user_id
            WHERE s.token = ? AND s.expires > ?""",
         (session_key(request), int(time.time())),
     ).fetchone()
@@ -88,6 +90,12 @@ def current_user(request: Request, db: DB):
 
 
 User = Annotated[sqlite3.Row, Depends(current_user)]
+
+
+def require_active_user(user: User):
+    if user["must_change"]:
+        raise HTTPException(403, "Change your temporary password to continue.")
+    return user
 
 
 def staff_only(user: User):
@@ -110,15 +118,20 @@ def profile(row):
     return {key: row[key] for key in ("id", "username", "name", "role", "must_change")}
 
 
+def set_session_cookie(request, response, token, seconds):
+    secure = request.url.scheme == "https" or os.getenv("MEDVERSE_PORTAL_SECURE_COOKIE") == "1"
+    response.delete_cookie(COOKIE, path=OLD_COOKIE_PATH, secure=secure, httponly=True, samesite="strict")
+    response.set_cookie(COOKIE, token, max_age=seconds, httponly=True, secure=secure,
+                        samesite="strict", path=COOKIE_PATH)
+
+
 def login_cookie(request, response, db, user_id):
     token = secrets.token_urlsafe(32)
     now = int(time.time())
     db.execute("DELETE FROM sessions WHERE expires <= ? OR token = ?", (now, session_key(request)))
     db.execute("INSERT INTO sessions VALUES (?, ?, ?)",
                (hashlib.sha256(token.encode()).hexdigest(), user_id, now + SESSION_SECONDS))
-    secure = request.url.scheme == "https" or os.getenv("MEDVERSE_PORTAL_SECURE_COOKIE") == "1"
-    response.set_cookie(COOKIE, token, max_age=SESSION_SECONDS, httponly=True, secure=secure,
-                        samesite="strict", path="/api/portal")
+    set_session_cookie(request, response, token, SESSION_SECONDS)
 
 
 class Login(BaseModel):
@@ -173,7 +186,9 @@ def login(data: Login, request: Request, response: Response, db: DB):
 
 
 @router.get("/me")
-def me(user: User):
+def me(request: Request, response: Response, user: User):
+    remaining = max(0, user["session_expires"] - int(time.time()))
+    set_session_cookie(request, response, request.cookies[COOKIE], remaining)
     return profile(user)
 
 
@@ -181,7 +196,8 @@ def me(user: User):
 def logout(request: Request, response: Response, db: DB):
     with db:
         db.execute("DELETE FROM sessions WHERE token = ?", (session_key(request),))
-    response.delete_cookie(COOKIE, path="/api/portal")
+    response.delete_cookie(COOKIE, path=COOKIE_PATH)
+    response.delete_cookie(COOKIE, path=OLD_COOKIE_PATH)
     return {"ok": True}
 
 

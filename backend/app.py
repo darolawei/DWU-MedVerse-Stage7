@@ -15,11 +15,11 @@ from typing import Annotated
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from portal import initialize_portal, router as portal_router
+from portal import initialize_portal, require_active_user, router as portal_router
 
 
 ROOT = Path(__file__).resolve().parent
@@ -207,7 +207,7 @@ def health(request: Request):
     }
 
 
-@app.post("/api/ask")
+@app.post("/api/ask", dependencies=[Depends(require_active_user)])
 def ask(a: Ask, request: Request):
     question = a.question.strip()
     if not question:
@@ -292,7 +292,7 @@ def generate_patient_reply(question, script, case, history):
     return re.sub(r"^patient\s*:\s*", "", reply, flags=re.I).strip() or None
 
 
-@app.post("/api/interview")
+@app.post("/api/interview", dependencies=[Depends(require_active_user)])
 def interview(a: Interview, request: Request):
     script = interview_scripts.get(a.case_id)
     case = cases.get(a.case_id)

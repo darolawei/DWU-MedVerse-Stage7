@@ -41,9 +41,9 @@ export function completedStations(progress) {
   ];
 }
 
-export function readProgress() {
+export function readProgress(storageKey = lessonKey) {
   try {
-    const raw = JSON.parse(window.localStorage.getItem(lessonKey));
+    const raw = JSON.parse(window.localStorage.getItem(storageKey));
     if (!raw || typeof raw !== 'object') return startProgress();
     const progress = startProgress();
     progress.airways = airwayTargets.filter(name => Array.isArray(raw.airways) && raw.airways.includes(name));

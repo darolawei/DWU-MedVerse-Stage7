@@ -13,6 +13,7 @@ export async function postApi(path, payload, {signal} = {}) {
     signal,
   });
   if (!response.ok) {
+    if (response.status === 401) window.dispatchEvent(new Event('medverse:session-ended'));
     const messages = {
       401: 'Sign in to MedVerse to use this service.',
       404: 'The API endpoint or requested case was not found.',

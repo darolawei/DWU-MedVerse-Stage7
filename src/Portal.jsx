@@ -9,6 +9,9 @@ async function api(path, method = 'GET', data, signal) {
   });
   const result = await response.json().catch(() => null);
   if (!response.ok || !result) {
+    if (response.status === 401 && path !== '/login' && path !== '/me') {
+      window.dispatchEvent(new Event('medverse:session-ended'));
+    }
     const error = new Error(typeof result?.detail === 'string' ? result.detail
       : response.status === 422 ? 'Check the fields and try again.' : 'The portal server is unavailable.');
     error.status = response.status;
@@ -310,61 +313,86 @@ function publicPortalUrl() {
   return '';
 }
 
-export default function Portal({openLesson}) {
+function SignInLayout({children}) {
+  return <main className="sign-in-page">
+    <section className="sign-in-intro" aria-label="MedVerse">
+      <p className="sign-in-brand">DWU <strong>MEDVERSE</strong></p>
+      <h1>MedVerse learning portal</h1>
+      <p>Open your courses, assignments, and virtual anatomy and clinical simulations.</p>
+    </section>
+    <section className="portal-card sign-in-card">{children}</section>
+  </main>;
+}
+
+export default function RequireSignIn({children}) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(!isPages);
   const [error, setError] = useState('');
   useEffect(() => {
     if (isPages) return;
     const controller = new AbortController();
+    function expire() {
+      setUser(null);
+      setError('Your session has ended. Sign in to continue.');
+    }
+    window.addEventListener('medverse:session-ended', expire);
     api('/me', 'GET', undefined, controller.signal).then(setUser).catch(error => {
       if (!controller.signal.aborted && error.status !== 401) setError(error.message);
     }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      window.removeEventListener('medverse:session-ended', expire);
+    };
   }, []);
+
+  async function signOut() {
+    setError('');
+    try { await api('/logout', 'POST', {}); setUser(null); }
+    catch (error) { setError(error.message); }
+  }
 
   if (isPages) {
     const url = publicPortalUrl();
-    return <div className="portal portal-entry">
-      <section className="portal-card">
-        <h1>Staff and student portal</h1>
-        <p>Staff prepare courses and mark assignments. Students open assigned lessons, submit work, and read feedback.</p>
-        {url ? <a className="portal-primary" href={url}>Open the school portal</a> : <p role="status">
-          The school portal needs a MedVerse server. Ask your course staff for the school portal link.</p>}
-      </section>
-    </div>;
+    return <SignInLayout>
+      <h2>Staff and student sign in</h2>
+      {url ? <a className="portal-primary" href={url}>Continue to sign in</a> : <p role="status">
+        Sign-in is awaiting a hosted school portal. Use the MedVerse link provided by your school if you have one.</p>}
+    </SignInLayout>;
   }
 
-  return <div className={'portal' + (user ? '' : ' portal-entry')}>
+  if (user && !user.must_change) return <>
+    {error && <p className="portal-notice" role="alert">{error}</p>}
+    {children({user, setUser, signOut})}
+  </>;
+
+  return <SignInLayout>
     {loading && <p role="status">Checking your session…</p>}
     {error && <p className="portal-notice" role="alert">{error}</p>}
-    {!loading && !user && <section className="portal-card">
-      <h1>Staff and student sign in</h1>
+    {!loading && !user && <>
+      <h2>Staff and student sign in</h2>
       <p>Use the MedVerse credentials provided by your school.</p>
       <Form button="Sign in" onSave={async data => { setUser(await api('/login', 'POST', data)); setError(''); }}>
         <Input label="Username" name="username" autoComplete="username" minLength={3} maxLength={48}/>
         <Input label="Password" name="password" type="password" autoComplete="current-password" maxLength={128}/>
       </Form>
-    </section>}
-    {user && <>
-      <div className="portal-top">
-        <div><h1>{user.role === 'staff' ? 'Staff portal' : 'Student portal'}</h1><p>{user.name}</p></div>
-        <button onClick={async () => {
-          setError('');
-          try { await api('/logout', 'POST', {}); setUser(null); }
-          catch (error) { setError(error.message); }
-        }}>Sign out</button>
-      </div>
-      {user.must_change ? <section className="portal-card">
-        <h2>Set a new password</h2>
-        <p>Change your temporary password to open your portal.</p>
-        <PasswordForm onChange={async data => setUser(await api('/password', 'POST', data))}/>
-      </section> : <>
-        <Dashboard user={user} openLesson={openLesson}/>
-        <details className="portal-card"><summary>Change password</summary>
-          <PasswordForm onChange={async data => setUser(await api('/password', 'POST', data))}/>
-        </details>
-      </>}
     </>}
+    {user && <>
+      <h2>Set a new password</h2>
+      <p>Change your temporary password to open your portal.</p>
+      <PasswordForm onChange={async data => setUser(await api('/password', 'POST', data))}/>
+      <button onClick={signOut}>Sign out</button>
+    </>}
+  </SignInLayout>;
+}
+
+export function PortalDashboard({user, setUser, openLesson}) {
+  return <div className="portal">
+    <div className="portal-top">
+      <div><h1>{user.role === 'staff' ? 'Staff portal' : 'Student portal'}</h1><p>{user.name}</p></div>
+    </div>
+    <Dashboard user={user} openLesson={openLesson}/>
+    <details className="portal-card"><summary>Change password</summary>
+      <PasswordForm onChange={async data => setUser(await api('/password', 'POST', data))}/>
+    </details>
   </div>;
 }

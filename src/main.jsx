@@ -10,7 +10,8 @@ import './style.css';
 const AtlasViewport = lazy(() => import('./atlasViewport.jsx'));
 const Hospital = lazy(() => import('./hospital.jsx'));
 const Pathology = lazy(() => import('./pathology.jsx'));
-const Portal = lazy(() => import('./Portal.jsx'));
+const RequireSignIn = lazy(() => import('./Portal.jsx'));
+const PortalDashboard = lazy(() => import('./Portal.jsx').then(module => ({default: module.PortalDashboard})));
 const VR = lazy(() => import('./vr.jsx'));
 const StructureDetails = lazy(() => import('./StructureDetails.jsx'));
 
@@ -268,19 +269,20 @@ function App({onLessonStructure}) {
   </>;
 }
 
-function Root() {
-  const [page, setPage] = useState(() => new URLSearchParams(window.location.search).has('portal') ? 'portal' : 'atlas');
-  const [progress, setProgress] = useState(readProgress);
+function Workspace({user, setUser, signOut}) {
+  const [page, setPage] = useState('portal');
+  const accountLessonKey = lessonKey + '.' + user.id;
+  const [progress, setProgress] = useState(() => readProgress(accountLessonKey));
   const [saving, setSaving] = useState(true);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(lessonKey, JSON.stringify(progress));
+      window.localStorage.setItem(accountLessonKey, JSON.stringify(progress));
       setSaving(true);
     } catch {
       setSaving(false);
     }
-  }, [progress]);
+  }, [progress, accountLessonKey]);
 
   function markAirway(name) {
     if (!airwayTargets.includes(name)) return;
@@ -312,16 +314,17 @@ function Root() {
   const station = guided ? lessonStations[progress.step].id : page;
   return <>
     <nav aria-label="MedVerse">
+      <button aria-current={page === 'portal' ? 'page' : undefined} onClick={() => setPage('portal')}>Dashboard</button>
       <button aria-current={guided ? 'page' : undefined} onClick={() => setPage('lesson')}>Respiratory lesson</button>
       {['atlas', 'vr', 'pathology', 'hospital'].map(lab => <button key={lab}
         aria-current={page === lab ? 'page' : undefined} onClick={() => setPage(lab)}>{lab}</button>)}
-      <button aria-current={page === 'portal' ? 'page' : undefined} onClick={() => setPage('portal')}>Staff and student portal</button>
+      <button onClick={signOut}>Sign out</button>
     </nav>
     {guided && <LessonGuide progress={progress} saving={saving} onGo={goToStep}
       onCompleteBreathing={() => markStation('breathing')}/>}
     <Suspense fallback={<p role="status">Loading lab...</p>}>
       <React.Fragment key={(guided ? 'lesson-' : '') + station}>
-        {station === 'portal' ? <Portal openLesson={() => setPage('lesson')}/>
+        {station === 'portal' ? <PortalDashboard user={user} setUser={setUser} openLesson={() => setPage('lesson')}/>
           : station === 'assessment' ? <LessonAssessment progress={progress} onSubmit={submitLesson}/>
           : station === 'hospital' ? <Hospital lessonProgress={guided ? progress.hospital : undefined}
             onLessonReview={guided ? markHospital : undefined}/>
@@ -332,6 +335,12 @@ function Root() {
       </React.Fragment>
     </Suspense>
   </>;
+}
+
+function Root() {
+  return <Suspense fallback={<p role="status">Loading MedVerse…</p>}>
+    <RequireSignIn>{session => <Workspace key={session.user.id} {...session}/>}</RequireSignIn>
+  </Suspense>;
 }
 
 createRoot(document.getElementById('root')).render(<Root/>);

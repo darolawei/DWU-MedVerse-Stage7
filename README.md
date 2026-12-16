@@ -61,13 +61,13 @@ The lesson works with keyboard and mouse. If hosted inference is unavailable, th
 
 ## Serve the built app
 
-### GitHub Pages public demo
+### GitHub Pages portal entry
 
-Run `npm ci` and `npm run build:pages`. Publish the contents of `dist/` at the root of the `gh-pages` branch with a `.nojekyll` file. This build uses browser-based case dialogue and bundled tutor notes. Use the FastAPI setup below for NVIDIA NIM.
+Run `npm ci` and `npm run build:pages`. Publish the contents of `dist/` at the root of the `gh-pages` branch with a `.nojekyll` file. GitHub Pages shows the portal entry and links to the school server when configured.
 
 ### FastAPI
 
-Staff and students open the portal at `/?portal` on the FastAPI server. From the backend directory, create the first staff account with `.\.venv\Scripts\python.exe -m portal staffname "Staff Name"` (replace the username and display name). The command prompts for the password. Staff can create accounts, enroll students, publish courses and lessons, post announcements, and mark submitted work. Students change their temporary password at first sign-in, then see their own courses and results.
+Staff and students sign in at the FastAPI server’s main URL. MedVerse opens their role-specific dashboard after sign-in. From the backend directory, create the first staff account with `.\.venv\Scripts\python.exe -m portal staffname "Staff Name"` (replace the username and display name). The command prompts for the password. Staff can create accounts, enroll students, publish courses and lessons, post announcements, and mark submitted work. Students change their temporary password at first sign-in, then see their own courses and results. Browser-saved respiratory lesson progress is tied to the signed-in account.
 
 The portal uses a SQLite database at `backend/portal.sqlite3` by default. On a hosted instance, set `MEDVERSE_PORTAL_DB` to a database file on persistent storage and serve the built app and API from the same HTTPS origin. Set `MEDVERSE_PORTAL_SECURE_COOKIE=1` for the hosted instance. Leave `MEDVERSE_ACCESS_PASSWORD` empty when you want to reach the portal directly through its individual sign-in page. Keep NVIDIA disabled on publicly reachable deployments unless the inference API has appropriate access controls.
 

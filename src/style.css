@@ -185,7 +185,31 @@ a{color:#9bc9f4}
   padding: clamp(1rem, 3vw, 2rem);
   color: #ebf4f1;
 }
-.portal-entry { max-width: 540px; padding-top: clamp(2rem, 10vh, 6rem); }
+.sign-in-page {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  align-items: center;
+  gap: clamp(1.5rem, 7vw, 7rem);
+  width: min(100%, 1100px);
+  min-height: 100svh;
+  margin: auto;
+  padding: clamp(1.25rem, 6vw, 4rem);
+}
+.sign-in-intro { max-width: 38rem; }
+.sign-in-intro h1 {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin: 1.35rem 0 0.8rem;
+  text-wrap: balance;
+}
+.sign-in-brand { font-size: 0.82rem; letter-spacing: 0.15em; color: #b9dfc5; }
+.sign-in-intro > p:last-child { max-width: 34ch; color: #b5c8d3; font-size: 1.05rem; }
+.sign-in-card { padding: clamp(1.15rem, 3vw, 2rem); margin: 0; }
+.sign-in-card h2 { font-size: 1.4rem; margin: 0 0 0.65rem; }
+.sign-in-card > p { color: #c7d5da; }
 .portal input, .portal textarea { box-sizing: border-box; }
 .portal-top, .portal-form-actions, .portal-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
 .portal-top { justify-content: space-between; border-bottom: 1px solid #345363; margin-bottom: 1.2rem; padding-bottom: 0.8rem; }
@@ -234,6 +258,7 @@ a{color:#9bc9f4}
 .portal-account-list li form { flex: 1 1 100%; }
 .portal-tabs { margin-bottom: 0.75rem; }
 @media (max-width: 680px) {
+  main.sign-in-page { display: grid; grid-template-columns: 1fr; align-content: center; }
   .portal-layout { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .portal-sidebar { display: flex; flex-wrap: wrap; }
 }
