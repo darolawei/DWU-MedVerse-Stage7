@@ -399,10 +399,11 @@ export default function RequireSignIn({children}) {
   </SignInLayout>;
 }
 
-export function PortalDashboard({user, setUser, openLesson}) {
+export function PortalDashboard({user, setUser, openLesson, openTextbook}) {
   return <div className="portal">
     <div className="portal-top">
       <div><h1>{user.role === 'staff' ? 'Staff portal' : 'Student portal'}</h1><p>{user.name}</p></div>
+      <button onClick={openTextbook}>Open living textbook</button>
     </div>
     <Dashboard user={user} openLesson={openLesson}/>
     {!user.demo && <details className="portal-card"><summary>Change password</summary>

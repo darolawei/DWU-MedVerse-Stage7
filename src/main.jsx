@@ -13,6 +13,7 @@ const Pathology = lazy(() => import('./pathology.jsx'));
 const RequireSignIn = lazy(() => import('./Portal.jsx'));
 const PortalDashboard = lazy(() => import('./Portal.jsx').then(module => ({default: module.PortalDashboard})));
 const VR = lazy(() => import('./vr.jsx'));
+const LivingTextbook = lazy(() => import('./LivingTextbook.jsx'));
 const StructureDetails = lazy(() => import('./StructureDetails.jsx'));
 
 const referenceUrl = assetUrl('models/reference.glb');
@@ -315,6 +316,7 @@ function Workspace({user, setUser, signOut}) {
   return <>
     <nav aria-label="MedVerse">
       <button aria-current={page === 'portal' ? 'page' : undefined} onClick={() => setPage('portal')}>Dashboard</button>
+      <button aria-current={page === 'textbook' ? 'page' : undefined} onClick={() => setPage('textbook')}>Living textbook</button>
       <button aria-current={guided ? 'page' : undefined} onClick={() => setPage('lesson')}>Respiratory lesson</button>
       {['atlas', 'vr', 'pathology', 'hospital'].map(lab => <button key={lab}
         aria-current={page === lab ? 'page' : undefined} onClick={() => setPage(lab)}>{lab}</button>)}
@@ -325,7 +327,9 @@ function Workspace({user, setUser, signOut}) {
       onCompleteBreathing={() => markStation('breathing')}/>}
     <Suspense fallback={<p role="status">Loading lab...</p>}>
       <React.Fragment key={(guided ? 'lesson-' : '') + station}>
-        {station === 'portal' ? <PortalDashboard user={user} setUser={setUser} openLesson={() => setPage('lesson')}/>
+        {station === 'portal' ? <PortalDashboard user={user} setUser={setUser} openLesson={() => setPage('lesson')}
+          openTextbook={() => setPage('textbook')}/>
+          : station === 'textbook' ? <LivingTextbook userId={user.id}/>
           : station === 'assessment' ? <LessonAssessment progress={progress} onSubmit={submitLesson}/>
           : station === 'hospital' ? <Hospital lessonProgress={guided ? progress.hospital : undefined}
             onLessonReview={guided ? markHospital : undefined}/>

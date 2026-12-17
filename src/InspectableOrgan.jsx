@@ -267,7 +267,7 @@ function OrganProcess({reference, simulation, elapsed, immersive}) {
 
 export default function InspectableOrgan({
   organ, url, clippingPlanes, separation, zoom, picked, isolated, labels, immersive,
-  hidden, playing, flow, onParts, onPick,
+  hidden, playing, flow, onParts, onPick, playbackRate = 1,
 }) {
   const entry = organCatalog[organ];
   const {scene} = useGLTF(url || entry.url || atlasOrgans);
@@ -314,7 +314,7 @@ export default function InspectableOrgan({
 
   useFrame((_, delta) => {
     if (!root.current || hidden) return;
-    if (active && playing) elapsed.current += Math.min(delta, 0.1);
+    if (active && playing) elapsed.current += Math.min(delta, 0.1) * playbackRate;
     const phase = (elapsed.current * 1.2) % 1;
     const contraction = active ? 0.065 * Math.pow(Math.max(0, Math.sin(phase * Math.PI * 2)), 3) : 0;
     const beatScale = organ === 'heart' ? contraction : 0;
